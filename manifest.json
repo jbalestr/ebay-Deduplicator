@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "eBay Deduplicator",
+  "version": "1.1",
+  "description": "Find duplicate eBay listings - reduce cognitive overload",
+  "author": "Giacomo James Balestriere",
+  "content_scripts": [
+    {
+      "matches": ["*://*.ebay.com.au/sch/*", "*://*.ebay.com/sch/*"],
+      "js": ["hasher.js", "settings.js", "ui.js", "deduplicator.js", "content.js"]
+    }
+  ]
+}

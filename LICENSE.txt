@@ -1,0 +1,4 @@
+/**
+ * eBay Deduplicator - reduce cognitive overload using ebay search
+ * Copyright (c) 2026 Giacomo James Balestriere. All Rights Reserved.
+ */

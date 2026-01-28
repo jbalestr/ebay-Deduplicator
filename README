@@ -1,0 +1,62 @@
+eBay Deduplicator
+eBay Deduplicator is a high-performance Chrome Extension designed to declutter eBay search results. By identifying "Visual Bridges" and price similarities, it clusters duplicate listings from different sellers into single, expandable units, significantly reducing cognitive overload for power shoppers.
+
+🚀 Key Features
+Intelligent Image Hashing: Uses an ImageHasher to generate perceptual hashes. It compares primary and secondary images to find matches even when sellers use different photos from the same stock set.
+
+Optimized Analysis Engine:
+
+Price Bucketing: Reduces complexity by only comparing items within similar price ranges.
+
+Union-Find (DSU): Employs Disjoint Set Union with path compression for efficient transitive clustering.
+
+Dynamic UI Management:
+
+Ghost Elements: Replaces duplicates with "ghost" placeholders to maintain page stability.
+
+Non-Destructive: All hidden items can be instantly expanded or restored via the injected UI badges.
+
+Live Settings: Real-time adjustment of match thresholds (e.g., Image Similarity %, Keyword Overlap) via an injected settings panel.
+
+🛠 Technical Architecture
+hasher.js: Core computer vision logic. Generates 16x16 grayscale average hashes and calculates Hamming distance for similarity.
+
+deduplicator.js: The orchestrator. Handles DOM extraction, filters out ads, and executes the clustering algorithm.
+
+ui.js: Manages the "Ghost" DOM state, handles batch updates via requestAnimationFrame, and ensures accessibility (A11y).
+
+settings.js: Persistent storage for user preferences using localStorage.
+
+📦 Installation (Developer Mode)
+Since this extension is currently in development, follow these steps to load it as an "Unpacked" extension:
+
+1. Prepare the Folder
+Create a dedicated folder on your machine (e.g., ebay-deduplicator) and ensure it contains the following files:
+
+manifest.json
+
+hasher.js
+
+settings.js
+
+ui.js
+
+deduplicator.js
+
+content.js
+
+2. Load into Chrome
+Open Chrome and navigate to chrome://extensions/.
+
+In the top-right corner, enable Developer mode.
+
+Click the Load unpacked button in the top-left.
+
+Select the folder containing your extension files.
+
+3. Usage
+Go to ebay.com or ebay.com.au.
+
+Perform any search.
+
+The deduplicator will run automatically. Look for the "DEDUP SETTINGS" button on the page to customize sensitivity or rerun the analysis.
